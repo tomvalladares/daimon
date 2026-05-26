@@ -1,0 +1,58 @@
+claude-code:
+  source: system-prompt.md
+  system_prompt: ~/.claude/CLAUDE.md
+  skills: ~/.claude/skills/
+  commands: ~/.claude/commands/
+  agents: ~/.claude/agents/
+  output_styles: ~/.claude/output-styles/
+
+cursor:
+  source: system-prompt.md
+  system_prompt: ~/.cursor/rules/agentica.mdc
+  skills: ~/.cursor/skills/
+  agents: ~/.cursor/agents/
+
+kiro:
+  source: system-prompt.md
+  steering: ~/.kiro/steering/
+  agents: ~/.kiro/agents/
+  agent_prompts: ~/.kiro/agents/prompts/
+
+codex:
+  source: system-prompt.md
+  system_prompt: ~/.codex/AGENTS.md
+  skills: ~/.agents/skills/
+  agents: ~/.codex/agents/
+
+addons:
+  engram:
+    source: engram-protocol.md
+    requires_binary: true
+    binary: engram
+    install:
+      brew: ["brew tap Gentleman-Programming/homebrew-tap", "brew install engram"]
+      other: "https://github.com/Gentleman-Programming/engram/releases"
+    post_install:
+      claude-code: "engram setup claude-code"
+      cursor: ~  # injected directly into mcp.json
+      kiro: ~    # MCP config must be added manually via Kiro's MCP settings UI
+      codex: ~   # MCP config added via ~/.codex/config.toml or `codex mcp` CLI commands
+
+  sdd:
+    source: sdd-orchestrator.md
+    agents: source/agents/
+    commands: source/commands/
+
+  skills:
+    source: source/skills/
+    includes: [chained-pr, cognitive-doc-design, work-unit-commits]
+
+  output-styles:
+    source: source/output-styles/
+    supported_agents: [claude-code]
+
+  # Kiro-specific
+  kiro-steering-frontmatter:
+    always: "---\ninclusion: always\n---\n"
+    manual: "---\ninclusion: manual\n---\n"
+    auto_prefix: "---\ninclusion: auto\nname: {name}\ndescription: {description}\n---\n"
