@@ -94,3 +94,9 @@ source/
 ```
 
 Reads the backup manifest created during installation and restores all files to their previous state.
+
+---
+
+## Based on
+
+Built on top of [gentle-ai](https://github.com/Gentleman-Programming/gentle-ai) — daimon is the portable core without the CLI installer.
