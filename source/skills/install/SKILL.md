@@ -231,6 +231,8 @@ For each file that will be written or overwritten:
 - If it exists at the destination: copy it to the backup directory preserving the relative path structure
 - If it does not exist: note it as "new" in the manifest (nothing to back up)
 
+If output-styles is in `$ADDONS` and `$AGENT` is Claude Code: also include `~/.claude/settings.json` in the backup (it will be modified to set `outputStyle`).
+
 After backing up, write a manifest at `~/.agentica/backup/{timestamp}/manifest.yaml`:
 
 ```yaml
@@ -321,6 +323,11 @@ For each selected addon, copy the corresponding source files to the destination 
 
 **output-styles addon** (if selected, Claude Code only):
 - `source/output-styles/` → `[output_styles_dir]/`
+- After copying, read the `name` field from the frontmatter of each installed output style file.
+  - If there is only one output style: automatically set it in `~/.claude/settings.json` as `"outputStyle": "{name}"`.
+  - If there are multiple: ask the user which one to activate, then set it.
+  - Update `settings.json` by merging — preserve all other keys. Use `jq` if available, otherwise read-modify-write as JSON.
+  - If `settings.json` does not exist yet, create it with `{ "outputStyle": "{name}" }`.
 
 Create destination directories if they don't exist.
 
@@ -402,6 +409,7 @@ Report what was installed:
 ✓ Agents (sdd)   → [destination path] (N agents)    ← if sdd
 ✓ Commands (sdd) → [destination path] (N commands)  ← if sdd
 ✓ Output styles  → [destination path]               ← if output-styles
+✓ outputStyle    → ~/.claude/settings.json          ← if output-styles + Claude Code
 
 Agentica instalado para [AGENT].
 Reiniciá tu agente para que tome los cambios.
